@@ -1,487 +1,525 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" data-theme="dark">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Hugo Soihier — Portfolio BTS SIO SISR</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Figtree:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --bg:#0b0e17;--bg2:#111520;--bg3:#161c2d;--bg4:#1c2438;
-      --border:rgba(255,255,255,0.07);--border2:rgba(255,255,255,0.13);
-      --accent:#f97316;--accent-dim:rgba(249,115,22,0.12);--accent-border:rgba(249,115,22,0.25);
-      --green:#22c55e;--cyan:#06b6d4;--violet:#8b5cf6;
-      --text:#e2e8f0;--muted:#94a3b8;--dim:#64748b;
-    }
-    *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
-    html{scroll-behavior:smooth}
-    body{background:var(--bg);color:var(--text);font-family:'Figtree',sans-serif;font-size:15px;line-height:1.7;overflow-x:hidden}
-    #particles-canvas{position:fixed;inset:0;pointer-events:none;z-index:0}
-    nav{position:sticky;top:0;z-index:100;background:rgba(11,14,23,0.9);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);height:60px;display:flex;align-items:center;justify-content:space-between;padding:0 2.5rem}
-    .nav-logo{display:flex;align-items:center;gap:10px;font-family:'Syne',sans-serif;font-size:17px;font-weight:700;color:var(--text)}
-    .nav-logo svg{color:var(--accent)}
-    .nav-links{display:flex;gap:1.8rem}
-    .nav-links a{color:var(--muted);font-size:13.5px;font-weight:500;text-decoration:none;cursor:pointer;transition:color .2s;position:relative;padding-bottom:2px}
-    .nav-links a::after{content:'';position:absolute;bottom:-2px;left:0;width:0;height:2px;background:var(--accent);border-radius:2px;transition:width .25s}
-    .nav-links a:hover{color:var(--text)}.nav-links a:hover::after{width:100%}
-    .nav-links a.active{color:var(--accent)}.nav-links a.active::after{width:100%}
-    .nav-burger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px}
-    .nav-burger span{width:22px;height:2px;background:var(--muted);border-radius:2px;transition:all .3s}
-    .mobile-nav{display:none;position:fixed;top:60px;left:0;right:0;background:rgba(11,14,23,0.98);border-bottom:1px solid var(--border);z-index:99;flex-direction:column;padding:1rem 2rem;gap:.8rem}
-    .mobile-nav.open{display:flex}
-    .mobile-nav a{color:var(--muted);font-size:14px;text-decoration:none;padding:.5rem 0;border-bottom:1px solid var(--border)}
-    @media(max-width:768px){.nav-links{display:none}.nav-burger{display:flex}}
-    .page-section{max-width:1100px;margin:0 auto;padding:6rem 2rem;position:relative;z-index:1}
-    .divider{border:none;border-top:1px solid var(--border);position:relative;z-index:1}
-    .sec-head{text-align:center;margin-bottom:3.5rem}
-    .sec-title{font-family:'Syne',sans-serif;font-size:clamp(1.8rem,4vw,2.6rem);font-weight:800;color:#fff;margin-bottom:.5rem}
-    .sec-title span{color:var(--accent)}
-    .sec-underline{width:40px;height:3px;background:var(--accent);border-radius:3px;margin:.75rem auto 1.2rem}
-    .sec-sub{font-size:14.5px;color:var(--muted);max-width:600px;margin:0 auto}
-    .fade-up{opacity:0;transform:translateY(28px);transition:opacity .6s ease,transform .6s ease}
-    .fade-up.visible{opacity:1;transform:translateY(0)}
-    #accueil{min-height:100vh;display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;padding:80px 2rem 4rem;position:relative;z-index:1}
-    .hero-pill{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.05);border:1px solid var(--border2);padding:8px 18px;border-radius:40px;font-size:13px;color:var(--muted);margin-bottom:2rem;animation:fadeDown .8s ease both}
-    .hero-pill svg{color:var(--accent)}.hero-pill b{color:var(--accent)}
-    .hero-name{font-family:'Syne',sans-serif;font-size:clamp(3rem,9vw,7rem);font-weight:800;line-height:1;margin-bottom:.3rem;animation:fadeDown .9s .1s ease both}
-    .hero-name .accent{color:var(--accent)}.hero-name .white{color:#fff}
-    .hero-desc{font-size:15px;color:var(--muted);max-width:560px;margin:1.2rem auto 0;line-height:1.9;animation:fadeDown 1s .2s ease both}
-    .hero-desc strong{color:var(--text)}
-    .hero-scroll{margin-top:4rem;width:40px;height:40px;border-radius:50%;border:1px solid var(--border2);background:rgba(255,255,255,.04);display:flex;align-items:center;justify-content:center;cursor:pointer;animation:bounce 2.5s infinite;transition:border-color .2s}
-    .hero-scroll:hover{border-color:var(--accent)}.hero-scroll svg{color:var(--muted);width:16px}
-    @keyframes fadeDown{from{opacity:0;transform:translateY(-20px)}to{opacity:1;transform:translateY(0)}}
-    @keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(8px)}}
-    .btn-accent{background:var(--accent);color:#fff;border:none;border-radius:8px;padding:11px 22px;font-size:13.5px;font-weight:600;cursor:pointer;font-family:'Figtree',sans-serif;display:inline-flex;align-items:center;gap:8px;text-decoration:none;transition:opacity .2s,transform .2s}
-    .btn-accent:hover{opacity:.88;transform:translateY(-1px)}
-    .apropos-grid{display:grid;grid-template-columns:320px 1fr;gap:1.5rem;align-items:start}
-    @media(max-width:900px){.apropos-grid{grid-template-columns:1fr}}
-    .profile-card{background:var(--bg3);border:1px solid var(--accent-border);border-radius:16px;padding:2rem;text-align:center;box-shadow:0 0 40px rgba(249,115,22,.06)}
-    .avatar-ring{width:120px;height:120px;border-radius:50%;margin:0 auto 1.2rem;padding:3px;background:var(--accent)}
-    .avatar-ring img{width:100%;height:100%;border-radius:50%;object-fit:cover;background:var(--bg2);display:block}
-    .avatar-fallback{width:100%;height:100%;border-radius:50%;background:var(--bg2);display:none;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-size:2.5rem;font-weight:800;color:var(--accent)}
-    .profile-name{font-family:'Syne',sans-serif;font-size:18px;font-weight:700;color:#fff;margin-bottom:3px}
-    .profile-role{font-size:13px;color:var(--accent);font-weight:600;margin-bottom:1.2rem}
-    .profile-infos{display:flex;flex-direction:column;gap:8px;margin-bottom:1.4rem;text-align:left}
-    .pinfo{display:flex;align-items:center;gap:9px;font-size:13px;color:var(--muted)}
-    .pinfo svg{color:var(--accent);flex-shrink:0;width:14px}
-    .pinfo a{color:var(--muted);text-decoration:none;transition:color .2s}.pinfo a:hover{color:var(--accent)}
-    .stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:1.4rem}
-    .stat-box{background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:.8rem;text-align:center}
-    .stat-val{font-family:'Syne',sans-serif;font-size:20px;font-weight:800;color:var(--accent)}
-    .stat-lbl{font-size:11px;color:var(--dim);margin-top:2px}
-    .apropos-right{display:flex;flex-direction:column;gap:1rem}
-    .info-card{background:var(--bg3);border:1px solid var(--border);border-radius:12px;padding:1.5rem}
-    .info-card-head{display:flex;align-items:center;gap:10px;margin-bottom:1rem}
-    .info-icon{width:34px;height:34px;border-radius:8px;background:var(--accent-dim);border:1px solid var(--accent-border);display:flex;align-items:center;justify-content:center}
-    .info-icon svg{color:var(--accent);width:16px}
-    .info-card-title{font-family:'Syne',sans-serif;font-size:15px;font-weight:700;color:#fff}
-    .info-card p{font-size:13.5px;color:var(--muted);line-height:1.8}
-    .two-col{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
-    @media(max-width:600px){.two-col{grid-template-columns:1fr}}
-    .bullet{list-style:none;display:flex;flex-direction:column;gap:6px}
-    .bullet li{display:flex;align-items:center;gap:8px;font-size:13.5px;color:var(--muted)}
-    .bullet li::before{content:'';width:6px;height:6px;border-radius:50%;flex-shrink:0;background:var(--accent)}
-    .parcours-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
-    @media(max-width:800px){.parcours-grid{grid-template-columns:1fr}}
-    .parcours-block{background:var(--bg3);border:1px solid var(--border);border-radius:16px;padding:1.8rem}
-    .parcours-block.ab{border-color:var(--accent-border)}
-    .parcours-head{display:flex;align-items:center;gap:12px;margin-bottom:1.5rem}
-    .parcours-icon{width:40px;height:40px;border-radius:10px;background:var(--accent-dim);border:1px solid var(--accent-border);display:flex;align-items:center;justify-content:center;flex-shrink:0}
-    .parcours-icon svg{color:var(--accent);width:20px}
-    .parcours-block-title{font-family:'Syne',sans-serif;font-size:17px;font-weight:700;color:#fff}
-    .exp-item{background:var(--bg4);border:1px solid var(--border);border-radius:12px;padding:1.2rem;margin-bottom:1rem}
-    .exp-item:last-child{margin-bottom:0}
-    .exp-head{display:flex;align-items:flex-start;gap:10px;margin-bottom:.8rem}
-    .exp-logo{width:40px;height:40px;flex-shrink:0;background:var(--bg3);border:1px solid var(--border);border-radius:8px;display:flex;align-items:center;justify-content:center}
-    .ll{font-family:'Syne',sans-serif;font-size:11px;font-weight:700;color:var(--accent)}
-    .exp-title{font-size:14px;font-weight:600;color:#fff}
-    .exp-role{font-size:12px;color:var(--accent);margin-top:2px}
-    .exp-badge{font-size:10px;padding:2px 9px;border-radius:20px;font-weight:600;white-space:nowrap;margin-left:auto;background:var(--accent-dim);color:var(--accent);border:1px solid var(--accent-border)}
-    .exp-badge.stage{background:rgba(139,92,246,.1);color:var(--violet);border-color:rgba(139,92,246,.25)}
-    .exp-meta{display:flex;gap:12px;font-size:12px;color:var(--dim);margin-bottom:.7rem}
-    .exp-desc{font-size:13px;color:var(--muted);line-height:1.65;margin-bottom:.8rem}
-    .toggle-btn{background:none;border:none;color:var(--green);font-size:12px;cursor:pointer;display:flex;align-items:center;gap:4px;font-family:'Figtree',sans-serif;padding:0}
-    .toggle-btn svg{width:12px;transition:transform .2s}.toggle-btn.open svg{transform:rotate(180deg)}
-    .missions-list{display:none;margin-top:.6rem;padding-top:.6rem;border-top:1px solid var(--border);list-style:none}
-    .missions-list.open{display:block}
-    .missions-list li{font-size:12.5px;color:var(--muted);padding:3px 0 3px 14px;position:relative}
-    .missions-list li::before{content:'›';position:absolute;left:0;color:var(--accent)}
-    .timeline{position:relative;padding-left:20px}
-    .timeline::before{content:'';position:absolute;left:6px;top:0;bottom:0;width:1px;background:var(--accent)}
-    .tl-item{position:relative;margin-bottom:1.4rem}.tl-item:last-child{margin-bottom:0}
-    .tl-dot{position:absolute;left:-20px;top:16px;width:12px;height:12px;border-radius:50%;background:var(--accent);border:2px solid var(--bg3)}
-    .tl-card{background:var(--bg4);border:1px solid var(--border);border-radius:12px;padding:1.1rem 1.2rem}
-    .tl-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:6px}
-    .tl-logo{width:36px;height:36px;border-radius:8px;background:var(--bg3);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;flex-shrink:0}
-    .tl-ll{font-family:'Syne',sans-serif;font-size:10px;font-weight:700;color:var(--accent)}
-    .tl-title{font-size:14px;font-weight:600;color:#fff}.tl-school{font-size:12px;color:var(--accent);margin:2px 0}
-    .tl-year{font-size:11px;color:var(--dim);font-weight:600;white-space:nowrap}
-    .tl-desc{font-size:12.5px;color:var(--muted);line-height:1.65;margin-top:6px}
-    .tl-modules{margin-top:8px;list-style:none}
-    .tl-modules li{font-size:12px;color:var(--muted);padding:2px 0 2px 14px;position:relative}
-    .tl-modules li::before{content:'›';position:absolute;left:0;color:var(--accent)}
-    .skill-block{background:var(--bg3);border:1px solid var(--border);border-radius:16px;padding:1.8rem;margin-bottom:1.5rem}
-    .skill-head{display:flex;align-items:center;gap:14px;margin-bottom:1.5rem}
-    .skill-icon{width:44px;height:44px;border-radius:12px;background:var(--accent-dim);border:1px solid var(--accent-border);display:flex;align-items:center;justify-content:center;flex-shrink:0}
-    .skill-icon svg{color:var(--accent);width:22px}
-    .skill-block-title{font-family:'Syne',sans-serif;font-size:19px;font-weight:700;color:#fff}
-    .tools-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px}
-    .tool-card{background:var(--bg4);border:1px solid var(--border);border-radius:10px;padding:1rem;display:flex;align-items:flex-start;gap:10px;transition:border-color .2s,transform .2s}
-    .tool-card:hover{border-color:var(--accent-border);transform:translateY(-2px)}
-    .tool-icon{width:36px;height:36px;flex-shrink:0;background:var(--bg3);border:1px solid var(--border);border-radius:8px;overflow:hidden;padding:4px;display:flex;align-items:center;justify-content:center}
-    .tool-icon img{width:100%;height:100%;object-fit:contain}
-    .til{font-family:'Syne',sans-serif;font-size:11px;font-weight:700;color:var(--accent)}
-    .tool-name{font-size:13px;font-weight:600;color:#fff;margin-bottom:3px}
-    .tool-desc{font-size:11.5px;color:var(--muted);line-height:1.5}
-    .filter-bar{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:2.5rem}
-    .filter-btn{padding:6px 16px;border-radius:20px;background:var(--bg3);border:1px solid var(--border);color:var(--muted);font-size:13px;cursor:pointer;transition:all .2s;font-family:'Figtree',sans-serif}
-    .filter-btn:hover{border-color:var(--accent-border);color:var(--text)}
-    .filter-btn.active{background:var(--accent-dim);border-color:var(--accent-border);color:var(--accent)}
-    .projects-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px}
-    .project-card{background:var(--bg3);border:1px solid var(--border);border-radius:14px;overflow:hidden;transition:border-color .2s,transform .2s;cursor:pointer}
-    .project-card:hover{border-color:var(--accent-border);transform:translateY(-3px)}
-    .project-thumb{height:120px;background:var(--bg2);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
-    .project-thumb-bg{position:absolute;inset:0}
-    .project-thumb-icon{width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;position:relative;z-index:1}
-    .project-body{padding:1.2rem}
-    .project-tags{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:9px}
-    .ptag{font-size:10.5px;padding:2px 9px;border-radius:4px;font-weight:600;background:var(--accent-dim);color:var(--accent);border:1px solid var(--accent-border)}
-    .ptag.v{background:rgba(139,92,246,.1);color:var(--violet);border-color:rgba(139,92,246,.25)}
-    .ptag.g{background:rgba(34,197,94,.1);color:var(--green);border-color:rgba(34,197,94,.25)}
-    .ptag.c{background:rgba(6,182,212,.1);color:var(--cyan);border-color:rgba(6,182,212,.25)}
-    .project-title{font-family:'Syne',sans-serif;font-size:14.5px;font-weight:700;color:#fff;margin-bottom:5px}
-    .project-desc{font-size:12.5px;color:var(--muted);line-height:1.65;margin-bottom:10px}
-    .project-link{display:inline-flex;align-items:center;gap:5px;font-size:12px;color:var(--accent);font-weight:500;background:none;border:none;cursor:pointer;font-family:'Figtree',sans-serif;padding:0;text-decoration:none}
-    .project-link svg{width:12px}
-    .contact-wrap{max-width:560px;margin:0 auto}
-    .contact-main{background:var(--bg3);border:1px solid var(--accent-border);border-radius:18px;padding:2.5rem;box-shadow:0 0 50px rgba(249,115,22,.06)}
-    .contact-title{font-family:'Syne',sans-serif;font-size:19px;font-weight:700;color:#fff;margin-bottom:.4rem}
-    .contact-sub{font-size:13.5px;color:var(--muted);margin-bottom:1.8rem}
-    .citem{display:flex;align-items:center;gap:14px;background:var(--bg4);border:1px solid var(--border);border-radius:12px;padding:1rem 1.2rem;margin-bottom:.8rem}
-    .citem:last-child{margin-bottom:0}
-    .cicon{width:38px;height:38px;flex-shrink:0;border-radius:10px;background:var(--accent-dim);border:1px solid var(--accent-border);display:flex;align-items:center;justify-content:center}
-    .cicon svg{color:var(--accent);width:17px}
-    .clabel{font-size:10.5px;color:var(--dim);text-transform:uppercase;letter-spacing:1px}
-    .cval{font-size:14px;color:var(--accent)}.cval a{color:var(--accent);text-decoration:none}.cval a:hover{text-decoration:underline}
-    .avail{display:inline-flex;align-items:center;gap:7px}
-    .dot-green{width:7px;height:7px;border-radius:50%;background:var(--green);animation:blink 2s infinite;flex-shrink:0}
-    @keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
-    footer{border-top:1px solid var(--border);padding:2rem;text-align:center;position:relative;z-index:1}
-    .footer-links{display:flex;justify-content:center;gap:1.5rem;margin-bottom:.8rem}
-    .footer-links a{color:var(--dim);font-size:13px;text-decoration:none;transition:color .2s}.footer-links a:hover{color:var(--accent)}
-    .footer-copy{font-size:12px;color:var(--dim)}
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hugo Soihier — Administrateur systèmes, réseaux &amp; sécurité</title>
+<meta name="description" content="Portfolio de Hugo Soihier : alternant en Administrateur d'Infrastructures Sécurisées à la Préfecture de l'Orne, BTS SIO SISR. Projets réseau, systèmes, cybersécurité et automatisation.">
+<meta property="og:title" content="Hugo Soihier — Administrateur systèmes, réseaux &amp; sécurité">
+<meta property="og:description" content="Alternant AIS à la Préfecture de l'Orne. Projets réseau, systèmes, cybersécurité et automatisation.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0b0e17">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23f97316'/%3E%3Ctext x='32' y='43' font-family='Arial' font-weight='800' font-size='30' text-anchor='middle' fill='white'%3EHS%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0b0e17;--bg2:#111520;--card:#141a2a;--card2:#1a2236;
+  --line:rgba(255,255,255,.08);--line2:rgba(255,255,255,.16);
+  --accent:#f97316;--accent-soft:rgba(249,115,22,.13);--accent-line:rgba(249,115,22,.32);
+  --green:#22c55e;--cyan:#06b6d4;--violet:#a78bfa;
+  --text:#e6ebf4;--muted:#9aa8bd;--dim:#6b7a92;--on-accent:#fff;
+  --nav:rgba(11,14,23,.82);--shadow:0 20px 50px -25px rgba(0,0,0,.6);
+}
+[data-theme="light"]{
+  --bg:#f6f7fb;--bg2:#eef0f6;--card:#fff;--card2:#f3f5fa;
+  --line:rgba(15,23,42,.1);--line2:rgba(15,23,42,.2);
+  --accent:#e2590a;--accent-soft:rgba(226,89,10,.1);--accent-line:rgba(226,89,10,.35);
+  --green:#15803d;--cyan:#0e7490;--violet:#6d4fd6;
+  --text:#101828;--muted:#475467;--dim:#667085;
+  --nav:rgba(246,247,251,.85);--shadow:0 20px 50px -28px rgba(15,23,42,.25);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{background:var(--bg);color:var(--text);font:16px/1.65 'Figtree',system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:
+   radial-gradient(900px 500px at 85% -5%,var(--accent-soft),transparent 60%),
+   radial-gradient(700px 500px at -5% 35%,rgba(139,92,246,.07),transparent 60%),
+   linear-gradient(var(--line) 1px,transparent 1px) 0 0/56px 56px,
+   linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/56px 56px;
+  -webkit-mask-image:linear-gradient(#000 0,#000 40%,transparent 95%);mask-image:linear-gradient(#000 0,#000 40%,transparent 95%);opacity:.55}
+a{color:inherit}
+img{max-width:100%;display:block}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--accent);color:var(--on-accent);padding:8px 14px;border-radius:8px;z-index:200}
+.skip:focus{left:8px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 1.5rem;position:relative;z-index:1}
+section{position:relative;z-index:1;padding:5.5rem 0}
+h1,h2,h3,.display{font-family:'Syne',sans-serif;letter-spacing:-.01em}
+
+/* NAV */
+header.nav{position:sticky;top:0;z-index:100;background:var(--nav);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;height:64px;gap:1rem}
+.logo{display:flex;align-items:center;gap:.6rem;text-decoration:none;font-family:'Syne',sans-serif;font-weight:700}
+.logo b{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--accent);color:var(--on-accent);font-size:14px}
+.links{display:flex;gap:1.6rem;list-style:none}
+.links a{text-decoration:none;color:var(--muted);font-size:14px;font-weight:500;padding:.3rem 0;border-bottom:2px solid transparent;transition:color .2s,border-color .2s}
+.links a:hover{color:var(--text)}
+.links a.on{color:var(--accent);border-color:var(--accent)}
+.tools{display:flex;gap:.5rem;align-items:center}
+.icon-btn{width:38px;height:38px;border-radius:10px;border:1px solid var(--line2);background:transparent;color:var(--muted);cursor:pointer;display:grid;place-items:center;transition:color .2s,border-color .2s}
+.icon-btn:hover{color:var(--text);border-color:var(--accent)}
+.burger{display:none}
+@media(max-width:820px){
+  .links{position:absolute;top:64px;left:0;right:0;flex-direction:column;gap:0;background:var(--bg);border-bottom:1px solid var(--line);padding:.5rem 1.5rem 1rem;display:none}
+  .links.open{display:flex}
+  .links a{display:block;padding:.8rem 0;border-bottom:1px solid var(--line)}
+  .burger{display:grid}
+}
+
+/* BUTTONS / BADGES */
+.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.75rem 1.25rem;border-radius:12px;font-weight:600;font-size:14.5px;text-decoration:none;border:1px solid var(--line2);color:var(--text);background:transparent;cursor:pointer;font-family:inherit;transition:transform .2s,border-color .2s,background .2s}
+.btn:hover{transform:translateY(-2px);border-color:var(--accent)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.btn.primary:hover{filter:brightness(1.08)}
+.pill{display:inline-flex;align-items:center;gap:.5rem;padding:.4rem .9rem;border-radius:99px;border:1px solid var(--line2);background:var(--card);font-size:13px;color:var(--muted)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px rgba(34,197,94,.18)}
+.tag{display:inline-block;font-size:11.5px;font-weight:600;padding:.18rem .6rem;border-radius:99px;background:var(--card2);border:1px solid var(--line);color:var(--muted)}
+.tag.cat{background:var(--accent-soft);border-color:var(--accent-line);color:var(--accent)}
+.tag.live{background:rgba(34,197,94,.12);border-color:rgba(34,197,94,.35);color:var(--green)}
+
+/* HERO */
+#accueil{padding:4.5rem 0 3.5rem}
+.hero{display:grid;grid-template-columns:1.25fr .75fr;gap:3rem;align-items:center}
+.hero h1{font-size:clamp(2.6rem,7vw,5rem);line-height:1.02;font-weight:800;margin:1.2rem 0 1rem}
+.hero h1 span{color:var(--accent)}
+.lead{font-size:1.08rem;color:var(--muted);max-width:56ch}
+.lead strong{color:var(--text);font-weight:600}
+.cta{display:flex;flex-wrap:wrap;gap:.8rem;margin:1.8rem 0 2rem}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:.8rem;max-width:560px}
+.stat{padding:.9rem 1rem;border-radius:14px;background:var(--card);border:1px solid var(--line)}
+.stat b{display:block;font-family:'Syne',sans-serif;font-size:1.6rem;line-height:1.1;color:var(--text)}
+.stat span{display:block;font-size:12px;line-height:1.35;color:var(--dim);margin-top:.15rem}
+.portrait{position:relative;justify-self:center;width:min(100%,340px)}
+.portrait img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:center 22%;border-radius:26px;border:1px solid var(--accent-line);box-shadow:var(--shadow)}
+.portrait::before{content:"";position:absolute;inset:18px -18px -18px 18px;border-radius:26px;border:1px solid var(--accent-line);z-index:-1}
+.badge-float{position:absolute;left:-14px;bottom:26px;background:var(--card);border:1px solid var(--line2);border-radius:14px;padding:.6rem .9rem;font-size:12.5px;box-shadow:var(--shadow);display:flex;gap:.6rem;align-items:center}
+.badge-float b{display:block;font-size:13px}
+@media(max-width:860px){.hero{grid-template-columns:1fr}.portrait{width:min(55%,200px);order:-1;justify-self:start}.stats{grid-template-columns:repeat(2,1fr)}}
+
+/* SECTION HEAD */
+.eyebrow{font-size:12.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.sec-h{font-size:clamp(1.8rem,4vw,2.5rem);font-weight:800;margin:.4rem 0 .6rem}
+.sec-p{color:var(--muted);max-width:60ch;margin-bottom:2.4rem}
+
+/* PARCOURS */
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:2rem}
+@media(max-width:860px){.cols{grid-template-columns:1fr}}
+.col-t{font-family:'Syne',sans-serif;font-size:1.1rem;font-weight:700;margin-bottom:1.2rem;display:flex;align-items:center;gap:.6rem}
+.tl{list-style:none;position:relative;padding-left:1.6rem}
+.tl::before{content:"";position:absolute;left:5px;top:6px;bottom:6px;width:2px;background:var(--line2)}
+.tl li{position:relative;margin-bottom:1.2rem;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:1.1rem 1.2rem}
+.tl li::before{content:"";position:absolute;left:calc(-1.6rem + 0px);top:1.45rem;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--accent)}
+.tl li.now::before{background:var(--accent);box-shadow:0 0 0 5px var(--accent-soft)}
+.tl-top{display:flex;justify-content:space-between;gap:.8rem;align-items:flex-start;flex-wrap:wrap}
+.tl h3{font-size:1.02rem;font-weight:700}
+.tl .org{font-size:13.5px;color:var(--muted)}
+.when{font-size:12.5px;color:var(--accent);font-weight:600;white-space:nowrap}
+.tl p{font-size:14.5px;color:var(--muted);margin-top:.5rem}
+.tl ul.m{margin:.6rem 0 0 1.1rem;font-size:14px;color:var(--muted)}
+.tl ul.m li{all:unset;display:list-item;list-style:disc;margin:.15rem 0;padding:0;background:none;border:0}
+.tl ul.m li::before{display:none}
+details.more summary{cursor:pointer;color:var(--accent);font-size:13.5px;font-weight:600;margin-top:.7rem;list-style:none}
+details.more summary::-webkit-details-marker{display:none}
+details.more summary::after{content:" +"}
+details.more[open] summary::after{content:" −"}
+
+/* SKILLS */
+.skills{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem}
+@media(max-width:760px){.skills{grid-template-columns:1fr}}
+.skill{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:1.3rem}
+.skill h3{font-size:1rem;font-weight:700;margin-bottom:.9rem;display:flex;align-items:center;gap:.6rem}
+.skill h3 i{font-style:normal;display:grid;place-items:center;width:32px;height:32px;border-radius:9px;background:var(--accent-soft);color:var(--accent);font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:.45rem}
+.chip{display:inline-flex;align-items:center;gap:.4rem;padding:.3rem .75rem;border-radius:99px;font-size:13px;font-weight:500;background:var(--card2);border:1px solid var(--line);color:var(--text)}
+.chip img{width:16px;height:16px;object-fit:contain;border-radius:3px}
+
+/* PROJECTS */
+.filters{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.6rem}
+.f{padding:.45rem .95rem;border-radius:99px;border:1px solid var(--line2);background:transparent;color:var(--muted);font:500 13.5px 'Figtree',sans-serif;cursor:pointer;transition:all .2s}
+.f:hover{color:var(--text);border-color:var(--accent)}
+.f[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.f small{opacity:.75;margin-left:.3rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:1rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:1.3rem;display:flex;flex-direction:column;gap:.7rem;transition:transform .25s,border-color .25s,box-shadow .25s}
+.card:hover{transform:translateY(-4px);border-color:var(--accent-line);box-shadow:var(--shadow)}
+.card.hl{border-color:var(--accent-line);background:linear-gradient(160deg,var(--accent-soft),var(--card) 55%)}
+.card-top{display:flex;justify-content:space-between;gap:.5rem;align-items:center;flex-wrap:wrap}
+.card h3{font-size:1.04rem;font-weight:700;line-height:1.3}
+.card p{font-size:14.3px;color:var(--muted);flex:1}
+.tags{display:flex;flex-wrap:wrap;gap:.35rem}
+.links-row{display:flex;flex-wrap:wrap;gap:.9rem;margin-top:.2rem}
+.lk{display:inline-flex;align-items:center;gap:.4rem;font-size:13.5px;font-weight:600;color:var(--accent);text-decoration:none}
+.lk:hover{text-decoration:underline}
+.lk em{font-style:normal;font-size:10.5px;padding:.05rem .4rem;border:1px solid var(--accent-line);border-radius:5px;letter-spacing:.04em}
+.empty{color:var(--dim);padding:2rem 0}
+
+/* CONTACT */
+.contact{display:grid;grid-template-columns:1.1fr .9fr;gap:2rem;background:var(--card);border:1px solid var(--accent-line);border-radius:26px;padding:2.4rem;background-image:linear-gradient(160deg,var(--accent-soft),transparent 60%)}
+@media(max-width:820px){.contact{grid-template-columns:1fr;padding:1.6rem}}
+.contact h2{font-size:clamp(1.7rem,3.6vw,2.3rem);font-weight:800;margin-bottom:.6rem}
+.contact p{color:var(--muted)}
+.clist{list-style:none;display:grid;gap:.7rem}
+.clist a{display:flex;align-items:center;gap:.9rem;padding:.9rem 1rem;border-radius:14px;border:1px solid var(--line);background:var(--bg2);text-decoration:none;transition:border-color .2s,transform .2s}
+.clist a:hover{border-color:var(--accent);transform:translateX(3px)}
+.clist small{display:block;color:var(--dim);font-size:12px}
+.clist b{font-weight:600;font-size:14.5px;word-break:break-all}
+.clist svg{flex:none;color:var(--accent)}
+footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:2rem 0;color:var(--dim);font-size:13.5px}
+.foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.8rem}
+
+/* REVEAL */
+.rv{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}.rv{opacity:1;transform:none}}
+@media print{.nav,.tools,.filters,body::before{display:none!important}.rv{opacity:1;transform:none}}
+</style>
 </head>
 <body>
-<canvas id="particles-canvas"></canvas>
-<nav>
-  <div class="nav-logo">
-    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
-    Portfolio
-  </div>
-  <div class="nav-links">
-    <a href="#accueil" class="active">Accueil</a>
-    <a href="#apropos">À propos</a>
-    <a href="#formation">Formation</a>
-    <a href="#competences">Compétences</a>
-    <a href="#projets">Projets</a>
-    <a href="#contact">Contact</a>
-  </div>
-  <div class="nav-burger" id="burger" onclick="toggleMobile()"><span></span><span></span><span></span></div>
-</nav>
-<div class="mobile-nav" id="mobileNav">
-  <a href="#accueil" onclick="closeMobile()">Accueil</a>
-  <a href="#apropos" onclick="closeMobile()">À propos</a>
-  <a href="#formation" onclick="closeMobile()">Formation</a>
-  <a href="#competences" onclick="closeMobile()">Compétences</a>
-  <a href="#projets" onclick="closeMobile()">Projets</a>
-  <a href="#contact" onclick="closeMobile()">Contact</a>
-</div>
+<a class="skip" href="#main">Aller au contenu</a>
 
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="logo" href="#accueil" aria-label="Accueil"><b>HS</b><span>Hugo Soihier</span></a>
+    <ul class="links" id="links">
+      <li><a href="#accueil">Accueil</a></li>
+      <li><a href="#parcours">Parcours</a></li>
+      <li><a href="#competences">Compétences</a></li>
+      <li><a href="#projets">Projets</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="tools">
+      <button class="icon-btn" id="theme" aria-label="Changer de thème" title="Thème clair / sombre">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+      <button class="icon-btn burger" id="burger" aria-label="Menu" aria-expanded="false">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<!-- HERO -->
 <section id="accueil">
-  <div class="hero-pill">
-    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
-    BTS SIO SISR &nbsp;•&nbsp; <b>Administrateur Systèmes &amp; Réseaux</b>
-  </div>
-  <div class="hero-name"><span class="accent">Soihier</span><br><span class="white">Hugo</span></div>
-  <p class="hero-desc">Passionné par l'<strong>infrastructure IT</strong> &amp; la <strong>cybersécurité</strong>.<br>Alternant en BTS SIO SISR à la <strong>Préfecture de l'Orne</strong>, je développe mes compétences en <strong>administration système</strong>, <strong>sécurité réseau</strong> et <strong>infrastructure informatique</strong>.</p>
-  <div class="hero-scroll" onclick="document.getElementById('apropos').scrollIntoView({behavior:'smooth'})">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+  <div class="wrap hero">
+    <div>
+      <span class="pill"><span class="dot"></span>Recherche une alternance en Master (Bac+5) — rentrée 2027</span>
+      <h1>Hugo <span>Soihier</span></h1>
+      <p class="lead">Futur <strong>administrateur d'infrastructures sécurisées</strong>. Alternant au service numérique de la <strong>Préfecture de l'Orne</strong>, je travaille sur les <strong>systèmes</strong>, les <strong>réseaux</strong> et la <strong>cybersécurité</strong>, et j'<strong>automatise</strong> ce qui peut l'être.</p>
+      <div class="cta">
+        <a class="btn primary" href="#projets">Voir mes projets
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn" href="#contact">Me contacter</a>
+        <a class="btn cv-link" href="cv-hugo-soihier.pdf" download>Télécharger mon CV</a>
+      </div>
+      <div class="stats" aria-label="Chiffres clés">
+        <div class="stat"><b>2024</b><span>en alternance depuis</span></div>
+        <div class="stat"><b>≈500</b><span>postes du parc</span></div>
+        <div class="stat"><b id="n-proj">20+</b><span>projets documentés</span></div>
+        <div class="stat"><b>3</b><span>expériences pro</span></div>
+      </div>
+    </div>
+    <div class="portrait">
+      <img src="photo-profil.jpg" alt="Portrait de Hugo Soihier" width="640" height="853" fetchpriority="high">
+      <div class="badge-float"><span class="dot"></span><div><b>Titre Pro AIS</b>Bac+3 · en cours</div></div>
+    </div>
   </div>
 </section>
-<hr class="divider">
 
-<section id="apropos">
-  <div class="page-section">
-    <div class="sec-head fade-up"><div class="sec-title">À <span>propos</span></div><div class="sec-underline"></div><p class="sec-sub">Découvrez mon parcours, mes compétences et ma passion pour l'informatique</p></div>
-    <div class="apropos-grid">
-      <div class="profile-card fade-up">
-        <div class="avatar-ring">
-          <img src="photo-profil.jpg" alt="Hugo Soihier" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-          <div class="avatar-fallback">HS</div>
-        </div>
-        <div class="profile-name">Hugo Soihier</div>
-        <div class="profile-role">Alternant BTS SIO SISR</div>
-        <div class="profile-infos">
-          <div class="pinfo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>Le Mans / Alençon — Normandie</div>
-          <div class="pinfo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg><a href="mailto:hugosoihier@gmail.com">hugosoihier@gmail.com</a></div>
-          <div class="pinfo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg><a href="https://www.linkedin.com/in/hugo-soihier-a395032b1" target="_blank">hugo-soihier</a></div>
-        </div>
-        <div class="stats-grid">
-          <div class="stat-box"><div class="stat-val">2</div><div class="stat-lbl">Années BTS</div></div>
-          <div class="stat-box"><div class="stat-val">~500</div><div class="stat-lbl">Postes gérés</div></div>
-          <div class="stat-box"><div class="stat-val">3</div><div class="stat-lbl">Expériences</div></div>
-          <div class="stat-box"><div class="stat-val">10+</div><div class="stat-lbl">Outils</div></div>
-        </div>
-        <a href="cv-hugo-soihier.pdf" download class="btn-accent" style="width:100%;justify-content:center">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><line x1="9" y1="15" x2="15" y2="15"/></svg>
-          Télécharger mon CV
-        </a>
+<!-- PARCOURS -->
+<section id="parcours">
+  <div class="wrap">
+    <div class="rv">
+      <div class="eyebrow">Parcours</div>
+      <h2 class="sec-h">Formation &amp; expériences</h2>
+      <p class="sec-p">De l'informatique de proximité à l'administration d'infrastructures sécurisées, en alternance depuis 2024.</p>
+    </div>
+    <div class="cols">
+      <div class="rv">
+        <div class="col-t">💼 Expériences</div>
+        <ol class="tl">
+          <li class="now">
+            <div class="tl-top"><div><h3>Préfecture de l'Orne</h3><div class="org">Alternant · service numérique (SGC-NUM), Alençon</div></div><span class="when">sept. 2024 — en cours</span></div>
+            <p>Support et administration d'un parc d'environ 500 postes, et projets d'infrastructure.</p>
+            <details class="more"><summary>Missions principales</summary>
+              <ul class="m">
+                <li>Support utilisateurs : postes, messagerie, imprimantes, droits d'accès</li>
+                <li>Migration des postes CERT vers Windows 11 (images FOG, déploiement WAPT)</li>
+                <li>Active Directory : gestion des groupes et des permissions (AGDLP, PowerShell)</li>
+                <li>Diagnostic avancé : BitLocker, GPO, profils Thunderbird, pilotes</li>
+                <li>Réseau : administration de switchs, liaison fibre inter-bâtiments, VLAN</li>
+                <li>Sécurité : station blanche Debian pour l'analyse de clés USB</li>
+                <li>Outillage : tableau de bord de veille, outil d'aide aux techniciens</li>
+                <li>Rédaction de procédures techniques</li>
+              </ul>
+            </details>
+          </li>
+          <li>
+            <div class="tl-top"><div><h3>Conty Informatique</h3><div class="org">Stage · Normandie</div></div><span class="when">avril 2024</span></div>
+            <p>Interventions chez les clients : dépannage réseau et installation de postes.</p>
+          </li>
+          <li>
+            <div class="tl-top"><div><h3>Communauté de communes de L'Aigle</h3><div class="org">Stage · L'Aigle</div></div><span class="when">déc. 2023</span></div>
+            <p>Support utilisateurs et remise en route de 50 PC dans les écoles.</p>
+          </li>
+        </ol>
       </div>
-      <div class="apropos-right">
-        <div class="info-card fade-up" style="transition-delay:.1s">
-          <div class="info-card-head"><div class="info-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div><div class="info-card-title">Qui suis-je ?</div></div>
-          <p>Je suis <strong style="color:#fff">Hugo Soihier</strong>, étudiant en BTS SIO option SISR au Campus Saint-Charles Sainte-Croix du Mans, en alternance à la <strong style="color:#fff">Préfecture de l'Orne</strong> depuis septembre 2024.</p>
-          <p style="margin-top:.8rem">Mon objectif est de devenir administrateur systèmes &amp; réseaux. Je recherche activement une poursuite en <strong style="color:#fff">BAC+3</strong>.</p>
-        </div>
-        <div class="two-col fade-up" style="transition-delay:.2s">
-          <div class="info-card"><div class="info-card-title" style="margin-bottom:.8rem;color:var(--accent)">Points forts</div><ul class="bullet"><li>Autonomie</li><li>Rigueur</li><li>Esprit d'équipe</li><li>Capacité d'adaptation</li><li>Documentation technique</li></ul></div>
-          <div class="info-card"><div class="info-card-title" style="margin-bottom:.8rem;color:var(--accent)">Centres d'intérêt</div><ul class="bullet"><li>Cybersécurité</li><li>Nouvelles technologies</li><li>Administration réseau</li><li>Virtualisation</li><li>Veille informatique</li></ul></div>
-        </div>
+      <div class="rv">
+        <div class="col-t">🎓 Formation</div>
+        <ol class="tl">
+          <li class="now">
+            <div class="tl-top"><div><h3>Titre Pro Administrateur d'Infrastructures Sécurisées</h3><div class="org">Campus Saint-Charles Sainte-Croix, Le Mans · alternance</div></div><span class="when">2026 — 2027</span></div>
+            <p>Niveau Bac+3. Virtualisation (Hyper-V, VMware), Active Directory, PowerShell, pare-feu en haute disponibilité, supervision, projet d'infrastructure en équipe.</p>
+          </li>
+          <li>
+            <div class="tl-top"><div><h3>BTS SIO — option SISR</h3><div class="org">Campus Saint-Charles Sainte-Croix, Le Mans</div></div><span class="when">2024 — 2026</span></div>
+            <p>Solutions d'infrastructure, systèmes et réseaux : Windows Server / Linux, VLAN, DHCP, DNS, SIEM Wazuh, sauvegardes, scripts Bash / PowerShell / Ansible.</p>
+          </li>
+          <li>
+            <div class="tl-top"><div><h3>Bac Pro RISC</h3><div class="org">Lycée Charles Tellier</div></div><span class="when">2021 — 2024</span></div>
+            <p>Réseaux informatiques et systèmes communicants.</p>
+          </li>
+        </ol>
       </div>
     </div>
   </div>
 </section>
-<hr class="divider">
 
-<section id="formation">
-  <div class="page-section">
-    <div class="sec-head fade-up"><div class="sec-title">Formation &amp; <span>Expériences</span></div><div class="sec-underline"></div><p class="sec-sub">Mon parcours professionnel et académique</p></div>
-    <div class="parcours-grid">
-      <div class="parcours-block ab fade-up">
-        <div class="parcours-head"><div class="parcours-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2"/></svg></div><div class="parcours-block-title">Expériences professionnelles</div></div>
-        <div class="exp-item">
-          <div class="exp-head"><div class="exp-logo"><div class="ll">PO</div></div><div style="flex:1"><div class="exp-title">Préfecture de l'Orne</div><div class="exp-role">Alternant Technicien Systèmes &amp; Réseaux</div></div><span class="exp-badge">Alternance</span></div>
-          <div class="exp-meta"><span>📅 Sept. 2024 – Juil. 2026</span><span>📍 Alençon</span></div>
-          <div class="exp-desc">Gestion d'un parc d'environ 500 postes, support quotidien et projets d'infrastructure.</div>
-          <button class="toggle-btn" onclick="toggleMissions(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>Missions principales</button>
-          <ul class="missions-list"><li>Support utilisateurs : postes, messagerie, imprimantes, droits</li><li>Maintenance et évolution du parc (~500 employés)</li><li>Migration des postes CERT vers Windows 11</li><li>Préparation et configuration des postes nouveaux arrivants</li><li>Rédaction de procédures techniques et documentation</li></ul>
-        </div>
-        <div class="exp-item">
-          <div class="exp-head"><div class="exp-logo"><div class="ll">CI</div></div><div style="flex:1"><div class="exp-title">Conty Informatique</div><div class="exp-role">Stagiaire informatique</div></div><span class="exp-badge stage">Stage</span></div>
-          <div class="exp-meta"><span>📅 Avril 2024</span><span>📍 Normandie</span></div>
-          <div class="exp-desc">Intervention chez les clients, dépannage réseau et installation de postes.</div>
-        </div>
-        <div class="exp-item">
-          <div class="exp-head"><div class="exp-logo"><div class="ll">CC</div></div><div style="flex:1"><div class="exp-title">Communauté de communes de L'Aigle</div><div class="exp-role">Stagiaire informatique</div></div><span class="exp-badge stage">Stage</span></div>
-          <div class="exp-meta"><span>📅 Décembre 2023</span><span>📍 L'Aigle</span></div>
-          <div class="exp-desc">Support utilisateurs et remise en route de 50 PC obsolètes dans les écoles.</div>
-        </div>
-      </div>
-      <div class="parcours-block fade-up" style="transition-delay:.15s">
-        <div class="parcours-head"><div class="parcours-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></div><div class="parcours-block-title">Parcours académique</div></div>
-        <div class="timeline">
-          <div class="tl-item"><div class="tl-dot"></div>
-            <div class="tl-card"><div class="tl-top"><div style="display:flex;align-items:center;gap:10px"><div class="tl-logo"><div class="tl-ll">BTS</div></div><div><div class="tl-title">BTS SIO – Option SISR</div><div class="tl-school">Campus Saint-Charles Sainte-Croix, Le Mans</div></div></div><div class="tl-year">2024–2026</div></div>
-            <div class="tl-desc">Formation en alternance, spécialité Solutions d'Infrastructure, Systèmes et Réseaux.</div>
-            <ul class="tl-modules"><li>Administration systèmes (Windows Server / Linux)</li><li>Réseaux (VLAN, DHCP, DNS, routage)</li><li>Sécurité (pare-feu, certificats, SIEM Wazuh)</li><li>Virtualisation (VMware, VirtualBox)</li><li>Scripts d'automatisation (Bash, PowerShell, Ansible)</li></ul>
-            </div>
-          </div>
-          <div class="tl-item"><div class="tl-dot"></div>
-            <div class="tl-card"><div class="tl-top"><div style="display:flex;align-items:center;gap:10px"><div class="tl-logo"><div class="tl-ll">BAC</div></div><div><div class="tl-title">Baccalauréat Général</div><div class="tl-school">Lycée – Normandie</div></div></div><div class="tl-year">2020–2023</div></div>
-            <div class="tl-desc">Spécialités mathématiques et sciences numériques. Obtenu en 2023.</div></div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-<hr class="divider">
-
+<!-- COMPETENCES -->
 <section id="competences">
-  <div class="page-section">
-    <div class="sec-head fade-up"><div class="sec-title">Compétences <span>Techniques</span></div><div class="sec-underline"></div><p class="sec-sub">Acquises à travers ma formation BTS SIO SISR et mes expériences professionnelles</p></div>
-    <div class="skill-block fade-up">
-      <div class="skill-head"><div class="skill-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="22"><path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/></svg></div><div class="skill-block-title">Support &amp; mise à disposition des services</div></div>
-      <div class="tools-grid">
-        <div class="tool-card"><div class="tool-icon"><div class="til">Win</div></div><div><div class="tool-name">Windows Server</div><div class="tool-desc">Installation, config AD et DHCP en BTS et en alternance.</div></div></div>
-        <div class="tool-card"><div class="tool-icon"><div class="til">W11</div></div><div><div class="tool-name">Windows 11</div><div class="tool-desc">Déploiement, config système, gestion comptes et dépannage.</div></div></div>
-        <div class="tool-card"><div class="tool-icon"><img src="glpi.png" alt="GLPI" onerror="this.style.display='none';this.parentElement.innerHTML='<div class=til>GL</div>'"></div><div><div class="tool-name">GLPI</div><div class="tool-desc">Gestion des tickets et inventaire du parc informatique.</div></div></div>
-        <div class="tool-card"><div class="tool-icon"><div class="til">AD</div></div><div><div class="tool-name">Active Directory</div><div class="tool-desc">Comptes, groupes, stratégies de sécurité et GPO.</div></div></div>
-        <div class="tool-card"><div class="tool-icon"><img src="fog.png" alt="FOG" onerror="this.style.display='none';this.parentElement.innerHTML='<div class=til>FOG</div>'"></div><div><div class="tool-name">FOG Project</div><div class="tool-desc">Capture et déploiement d'images système sur le réseau.</div></div></div>
-        <div class="tool-card"><div class="tool-icon"><img src="wapt.png" alt="WAPT" onerror="this.style.display='none';this.parentElement.innerHTML='<div class=til>WPT</div>'"></div><div><div class="tool-name">WAPT</div><div class="tool-desc">Déploiement et gestion de logiciels sur le parc Windows.</div></div></div>
-      </div>
+  <div class="wrap">
+    <div class="rv">
+      <div class="eyebrow">Compétences</div>
+      <h2 class="sec-h">Outils &amp; technologies</h2>
+      <p class="sec-p">Ce que j'ai réellement installé, configuré et documenté, en formation comme en entreprise.</p>
     </div>
-    <div class="skill-block fade-up">
-      <div class="skill-head"><div class="skill-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="22"><rect x="2" y="2" width="5" height="5" rx="1"/><rect x="17" y="2" width="5" height="5" rx="1"/><rect x="9.5" y="17" width="5" height="5" rx="1"/><path d="M4.5 7v3.5A2 2 0 006.5 12.5h11a2 2 0 002-2V7M12 12.5V17"/></svg></div><div class="skill-block-title">Administration des systèmes et réseaux</div></div>
-      <div class="tools-grid">
-        <div class="tool-card"><div class="tool-icon"><img src="vmware.png" alt="VMware" onerror="this.style.display='none';this.parentElement.innerHTML='<div class=til>VM</div>'"></div><div><div class="tool-name">VMware</div><div class="tool-desc">Virtualisation d'environnements Windows/Linux.</div></div></div>
-        <div class="tool-card"><div class="tool-icon"><div class="til">VB</div></div><div><div class="tool-name">VirtualBox</div><div class="tool-desc">Environnements de test et laboratoires scolaires.</div></div></div>
-        <div class="tool-card"><div class="tool-icon"><div class="til">DNS</div></div><div><div class="tool-name">DNS</div><div class="tool-desc">Configuration de zones, résolution de noms, intégration AD.</div></div></div>
-        <div class="tool-card"><div class="tool-icon"><div class="til">DHCP</div></div><div><div class="tool-name">DHCP</div><div class="tool-desc">Attribution automatique d'adresses IP sur Windows Server et Debian.</div></div></div>
-        <div class="tool-card"><div class="tool-icon"><div class="til">LAN</div></div><div><div class="tool-name">VLAN &amp; Routage</div><div class="tool-desc">Segmentation réseau, switches et routage inter-VLAN.</div></div></div>
-        <div class="tool-card"><div class="tool-icon"><img src="putty.png" alt="PuTTY" onerror="this.style.display='none';this.parentElement.innerHTML='<div class=til>SSH</div>'"></div><div><div class="tool-name">PuTTY / SSH</div><div class="tool-desc">Administration distante de serveurs Linux et équipements réseau.</div></div></div>
-      </div>
-    </div>
-    <div class="skill-block fade-up">
-      <div class="skill-head"><div class="skill-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="22"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div><div class="skill-block-title">Cybersécurité des services informatiques</div></div>
-      <div class="tools-grid">
-        <div class="tool-card"><div class="tool-icon"><img src="wireshark.png" alt="Wireshark" onerror="this.style.display='none';this.parentElement.innerHTML='<div class=til>WS</div>'"></div><div><div class="tool-name">Wireshark</div><div class="tool-desc">Analyse du trafic réseau, détection d'anomalies.</div></div></div>
-        <div class="tool-card"><div class="tool-icon"><img src="fortinet.png" alt="Fortinet" onerror="this.style.display='none';this.parentElement.innerHTML='<div class=til>FW</div>'"></div><div><div class="tool-name">Fortinet</div><div class="tool-desc">Configuration de règles de pare-feu et sécurité réseau.</div></div></div>
-        <div class="tool-card"><div class="tool-icon"><div class="til">WZH</div></div><div><div class="tool-name">Wazuh SIEM</div><div class="tool-desc">Déploiement SIEM, monitoring et réponse active aux incidents.</div></div></div>
-        <div class="tool-card"><div class="tool-icon"><div class="til">SSL</div></div><div><div class="tool-name">Certificats SSL</div><div class="tool-desc">Déploiement de certificats pour sécuriser les communications.</div></div></div>
-        <div class="tool-card"><div class="tool-icon"><img src="veeam.png" alt="Veeam" onerror="this.style.display='none';this.parentElement.innerHTML='<div class=til>BCK</div>'"></div><div><div class="tool-name">Veeam</div><div class="tool-desc">Mise en place et gestion des sauvegardes et PRA.</div></div></div>
-        <div class="tool-card"><div class="tool-icon"><div class="til">PROXY</div></div><div><div class="tool-name">Proxy / Reverse Proxy</div><div class="tool-desc">Configuration de proxy pour filtrer et sécuriser les accès réseau.</div></div></div>
-      </div>
-    </div>
-    <div class="skill-block fade-up">
-      <div class="skill-head"><div class="skill-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="22"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg></div><div class="skill-block-title">Automatisation &amp; scripting</div></div>
-      <div class="tools-grid">
-        <div class="tool-card"><div class="tool-icon"><div class="til">PS</div></div><div><div class="tool-name">PowerShell</div><div class="tool-desc">Automatisation de tâches Windows, gestion AD, export CSV.</div></div></div>
-        <div class="tool-card"><div class="tool-icon"><div class="til">SH</div></div><div><div class="tool-name">Bash</div><div class="tool-desc">Scripting Linux : sauvegardes, CRON, installation de paquets.</div></div></div>
-        <div class="tool-card"><div class="tool-icon"><div class="til">ANS</div></div><div><div class="tool-name">Ansible</div><div class="tool-desc">Automatisation de déploiement et configuration via playbooks YAML.</div></div></div>
-        <div class="tool-card"><div class="tool-icon"><img src="linux.png" alt="Linux" onerror="this.style.display='none';this.parentElement.innerHTML='<div class=til>LNX</div>'"></div><div><div class="tool-name">Linux / Debian</div><div class="tool-desc">Administration serveurs, SSH, services LAMP, dual boot.</div></div></div>
-        <div class="tool-card"><div class="tool-icon"><div class="til">PKT</div></div><div><div class="tool-name">Cisco Packet Tracer</div><div class="tool-desc">Simulation de réseaux, config routeurs, VLAN, adressage IP.</div></div></div>
-        <div class="tool-card"><div class="tool-icon"><div class="til">DOC</div></div><div><div class="tool-name">Documentation</div><div class="tool-desc">Rédaction de procédures techniques et guides utilisateurs.</div></div></div>
-      </div>
-    </div>
+    <div class="skills" id="skills"></div>
   </div>
 </section>
-<hr class="divider">
 
+<!-- PROJETS -->
 <section id="projets">
-  <div class="page-section">
-    <div class="sec-head fade-up"><div class="sec-title">Projets &amp; <span>Réalisations</span></div><div class="sec-underline"></div><p class="sec-sub">Mes travaux pratiques, documentations techniques et réalisations professionnelles</p></div>
-    <div class="filter-bar fade-up">
-      <button class="filter-btn active" onclick="filterProjects('all',this)">Tous</button>
-      <button class="filter-btn" onclick="filterProjects('securite',this)">Sécurité</button>
-      <button class="filter-btn" onclick="filterProjects('reseau',this)">Réseau</button>
-      <button class="filter-btn" onclick="filterProjects('systeme',this)">Système</button>
-      <button class="filter-btn" onclick="filterProjects('automatisation',this)">Automatisation</button>
-      <button class="filter-btn" onclick="filterProjects('infrastructure',this)">Infrastructure</button>
-      <button class="filter-btn" onclick="filterProjects('gestion',this)">Gestion de projet</button>
+  <div class="wrap">
+    <div class="rv">
+      <div class="eyebrow">Réalisations</div>
+      <h2 class="sec-h">Projets &amp; documentations</h2>
+      <p class="sec-p">Travaux pratiques, labs et projets professionnels. Chaque dossier technique est téléchargeable.</p>
     </div>
-    <div class="projects-grid" id="projectsGrid">
-
-      <div class="project-card fade-up" data-cat="securite">
-        <div class="project-thumb"><div class="project-thumb-bg" style="background:linear-gradient(135deg,rgba(249,115,22,.08),rgba(139,92,246,.06))"></div><div class="project-thumb-icon" style="background:rgba(249,115,22,.15)"><svg viewBox="0 0 24 24" fill="none" stroke="#f97316" stroke-width="2" width="26"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div></div>
-        <div class="project-body"><div class="project-tags"><span class="ptag">Sécurité</span><span class="ptag v">SIEM</span></div><div class="project-title">Mise en place de Wazuh</div><div class="project-desc">Déploiement d'un SIEM Wazuh sur infrastructure multi-VLAN : installation serveur, agents sur AD et DHCP, évaluation SCA, simulation d'attaque SSH par force brute et réponse active automatisée.</div><a class="project-link" href="tp_wazuh_hugo_soihier_docx__1_.pdf" target="_blank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>Voir la documentation</a></div>
-      </div>
-
-      <div class="project-card fade-up" data-cat="securite">
-        <div class="project-thumb"><div class="project-thumb-bg" style="background:linear-gradient(135deg,rgba(249,115,22,.07),rgba(139,92,246,.06))"></div><div class="project-thumb-icon" style="background:rgba(249,115,22,.15)"><svg viewBox="0 0 24 24" fill="none" stroke="#f97316" stroke-width="2" width="26"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg></div></div>
-        <div class="project-body"><div class="project-tags"><span class="ptag">Sécurité</span><span class="ptag v">CTF</span></div><div class="project-title">TP Capture The Flag (CTF)</div><div class="project-desc">Exercice de cybersécurité offensif et défensif : résolution de challenges CTF mettant en pratique reconnaissance, exploitation et analyse forensique.</div><a class="project-link" href="Tp_ctf_hugo_soihier__1_.docx" target="_blank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>Voir la documentation</a></div>
-      </div>
-
-      <div class="project-card fade-up" data-cat="securite systeme">
-        <div class="project-thumb"><div class="project-thumb-bg" style="background:linear-gradient(135deg,rgba(34,197,94,.07),rgba(249,115,22,.05))"></div><div class="project-thumb-icon" style="background:rgba(34,197,94,.12)"><svg viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="2" width="26"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg></div></div>
-        <div class="project-body"><div class="project-tags"><span class="ptag">Sécurité</span><span class="ptag g">Linux</span></div><div class="project-title">TP Bandit (OverTheWire)</div><div class="project-desc">Challenges Linux progressifs pour maîtriser les commandes Unix, permissions, SSH, variables d'environnement et exploitation de failles basiques.</div><a class="project-link" href="tp_bandit_hugo_soihier.odt" target="_blank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>Voir la documentation</a></div>
-      </div>
-
-      <div class="project-card fade-up" data-cat="reseau securite">
-        <div class="project-thumb"><div class="project-thumb-bg" style="background:linear-gradient(135deg,rgba(6,182,212,.07),rgba(249,115,22,.05))"></div><div class="project-thumb-icon" style="background:rgba(6,182,212,.12)"><svg viewBox="0 0 24 24" fill="none" stroke="#06b6d4" stroke-width="2" width="26"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 010 20M12 2a15.3 15.3 0 000 20"/></svg></div></div>
-        <div class="project-body"><div class="project-tags"><span class="ptag c">Réseau</span><span class="ptag">Sécurité</span></div><div class="project-title">TP Proxy / Reverse Proxy</div><div class="project-desc">Configuration d'un proxy HTTP et d'un reverse proxy sur Linux pour sécuriser et filtrer les accès réseau, avec règles de filtrage et journalisation.</div><a class="project-link" href="tp_proxy_hugo_soihier.odt" target="_blank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>Voir la documentation</a></div>
-      </div>
-
-      <div class="project-card fade-up" data-cat="reseau">
-        <div class="project-thumb"><div class="project-thumb-bg" style="background:linear-gradient(135deg,rgba(6,182,212,.07),rgba(249,115,22,.05))"></div><div class="project-thumb-icon" style="background:rgba(6,182,212,.12)"><svg viewBox="0 0 24 24" fill="none" stroke="#06b6d4" stroke-width="2" width="26"><rect x="2" y="2" width="5" height="5" rx="1"/><rect x="17" y="2" width="5" height="5" rx="1"/><rect x="9.5" y="17" width="5" height="5" rx="1"/><path d="M4.5 7v3.5A2 2 0 006.5 12.5h11a2 2 0 002-2V7M12 12.5V17"/></svg></div></div>
-        <div class="project-body"><div class="project-tags"><span class="ptag c">Réseau</span><span class="ptag c">Cisco</span></div><div class="project-title">TP Cisco Packet Tracer</div><div class="project-desc">Simulation de réseaux avec Cisco Packet Tracer : configuration de routeurs et switches, VLAN, adressage IP, routage statique et dynamique.</div><a class="project-link" href="tp_cisco_packet_tracer_hugo_soihier__3_.docx" target="_blank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>Voir la documentation</a></div>
-      </div>
-
-      <div class="project-card fade-up" data-cat="automatisation">
-        <div class="project-thumb"><div class="project-thumb-bg" style="background:linear-gradient(135deg,rgba(249,115,22,.07),rgba(34,197,94,.05))"></div><div class="project-thumb-icon" style="background:rgba(249,115,22,.12)"><svg viewBox="0 0 24 24" fill="none" stroke="#f97316" stroke-width="2" width="26"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg></div></div>
-        <div class="project-body"><div class="project-tags"><span class="ptag">Automatisation</span><span class="ptag g">Ansible</span></div><div class="project-title">TP Ansible – Déploiement automatisé</div><div class="project-desc">Automatisation du déploiement et de la configuration d'infrastructure Linux : playbooks YAML, rôles, inventaires, gestion des services à distance.</div><a class="project-link" href="tp_ansible_hugo_soihier__1___2_.docx" target="_blank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>Voir la documentation</a></div>
-      </div>
-
-      <div class="project-card fade-up" data-cat="automatisation">
-        <div class="project-thumb"><div class="project-thumb-bg" style="background:linear-gradient(135deg,rgba(249,115,22,.07),rgba(34,197,94,.05))"></div><div class="project-thumb-icon" style="background:rgba(249,115,22,.12)"><svg viewBox="0 0 24 24" fill="none" stroke="#f97316" stroke-width="2" width="26"><path d="M13 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V9z"/><polyline points="13 2 13 9 20 9"/></svg></div></div>
-        <div class="project-body"><div class="project-tags"><span class="ptag">Automatisation</span><span class="ptag g">Ansible</span></div><div class="project-title">TP Ansible – Gestion avancée</div><div class="project-desc">Approfondissement d'Ansible : variables, conditions, boucles, modules avancés, handlers et déploiement de configurations complexes sur plusieurs hôtes.</div><a class="project-link" href="ansible_hugo_soihier__2_.docx" target="_blank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>Voir la documentation</a></div>
-      </div>
-
-      <div class="project-card fade-up" data-cat="systeme">
-        <div class="project-thumb"><div class="project-thumb-bg" style="background:linear-gradient(135deg,rgba(34,197,94,.07),rgba(249,115,22,.05))"></div><div class="project-thumb-icon" style="background:rgba(34,197,94,.12)"><svg viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="2" width="26"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div></div>
-        <div class="project-body"><div class="project-tags"><span class="ptag g">Système</span><span class="ptag g">Linux</span></div><div class="project-title">TP Linux – Administration système</div><div class="project-desc">Gestion des utilisateurs et groupes, permissions, services systemd, configuration réseau, montage de partitions et scripting Bash.</div><a class="project-link" href="TP_LINUX_hugo_soihier.odt" target="_blank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>Voir la documentation</a></div>
-      </div>
-
-      <div class="project-card fade-up" data-cat="infrastructure">
-        <div class="project-thumb"><div class="project-thumb-bg" style="background:linear-gradient(135deg,rgba(249,115,22,.07),rgba(139,92,246,.05))"></div><div class="project-thumb-icon" style="background:rgba(249,115,22,.12)"><svg viewBox="0 0 24 24" fill="none" stroke="#f97316" stroke-width="2" width="26"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></div></div>
-        <div class="project-body"><div class="project-tags"><span class="ptag">Infrastructure</span><span class="ptag v">Sauvegarde</span></div><div class="project-title">Documentation sauvegarde – Partie 1</div><div class="project-desc">Stratégies de sauvegarde (complète, incrémentale, différentielle), outils de backup, planification des tâches et tests de restauration.</div><a class="project-link" href="Doc__sauvegarde_Hugo_soihier__1_.docx" target="_blank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>Voir la documentation</a></div>
-      </div>
-
-      <div class="project-card fade-up" data-cat="infrastructure">
-        <div class="project-thumb"><div class="project-thumb-bg" style="background:linear-gradient(135deg,rgba(249,115,22,.07),rgba(139,92,246,.05))"></div><div class="project-thumb-icon" style="background:rgba(249,115,22,.12)"><svg viewBox="0 0 24 24" fill="none" stroke="#f97316" stroke-width="2" width="26"><path d="M22 19a2 2 0 01-2 2H4a2 2 0 01-2-2V5a2 2 0 012-2h5l2 3h9a2 2 0 012 2z"/></svg></div></div>
-        <div class="project-body"><div class="project-tags"><span class="ptag">Infrastructure</span><span class="ptag v">Sauvegarde</span></div><div class="project-title">Documentation sauvegarde – Partie 2</div><div class="project-desc">Configuration avancée des outils de backup, automatisation, supervision et procédures de reprise après sinistre (PRA).</div><a class="project-link" href="Doc__sauvegarde_Hugo_soihier.docx" target="_blank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>Voir la documentation</a></div>
-      </div>
-
-      <div class="project-card fade-up" data-cat="infrastructure systeme">
-        <div class="project-thumb"><div class="project-thumb-bg" style="background:linear-gradient(135deg,rgba(249,115,22,.07),rgba(34,197,94,.05))"></div><div class="project-thumb-icon" style="background:rgba(249,115,22,.12)"><svg viewBox="0 0 24 24" fill="none" stroke="#f97316" stroke-width="2" width="26"><path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/></svg></div></div>
-        <div class="project-body"><div class="project-tags"><span class="ptag">Infrastructure</span><span class="ptag">Support</span></div><div class="project-title">TP Maintenance informatique</div><div class="project-desc">Maintenance préventive et corrective : diagnostic de pannes matérielles et logicielles, remplacement de composants, mises à jour et suivi de tickets.</div><a class="project-link" href="TP_maintenace_Hugo_Soihier.docx" target="_blank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>Voir la documentation</a></div>
-      </div>
-
-      <div class="project-card fade-up" data-cat="infrastructure systeme">
-        <div class="project-thumb"><div class="project-thumb-bg" style="background:linear-gradient(135deg,rgba(249,115,22,.07),rgba(6,182,212,.05))"></div><div class="project-thumb-icon" style="background:rgba(249,115,22,.12)"><svg viewBox="0 0 24 24" fill="none" stroke="#f97316" stroke-width="2" width="26"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div></div>
-        <div class="project-body"><div class="project-tags"><span class="ptag">Infrastructure</span><span class="ptag c">Déploiement</span></div><div class="project-title">Installation FOG sur Ubuntu Server</div><div class="project-desc">Installation de FOG 1.5.9 sur Ubuntu Server 20.04 (VirtualBox) : configuration réseau, DHCP, capture et déploiement d'images Windows 10 sur les postes clients.</div><a class="project-link" href="Installation_FOG___Ubuntu_Server__Oracle_VB_.pdf" target="_blank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>Voir la documentation</a></div>
-      </div>
-
-      <div class="project-card fade-up" data-cat="infrastructure">
-        <div class="project-thumb"><div class="project-thumb-bg" style="background:linear-gradient(135deg,rgba(249,115,22,.07),rgba(139,92,246,.05))"></div><div class="project-thumb-icon" style="background:rgba(249,115,22,.12)"><svg viewBox="0 0 24 24" fill="none" stroke="#f97316" stroke-width="2" width="26"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div></div>
-        <div class="project-body"><div class="project-tags"><span class="ptag">Infrastructure</span><span class="ptag v">Déploiement</span></div><div class="project-title">Migration des postes vers Windows 11</div><div class="project-desc">Migration des postes du service CERT (Préfecture de l'Orne) vers Windows 11 : préparation via FOG, déploiement et configuration des environnements avec les GPO Active Directory.</div></div>
-      </div>
-
-      <div class="project-card fade-up" data-cat="gestion">
-        <div class="project-thumb"><div class="project-thumb-bg" style="background:linear-gradient(135deg,rgba(139,92,246,.08),rgba(249,115,22,.05))"></div><div class="project-thumb-icon" style="background:rgba(139,92,246,.12)"><svg viewBox="0 0 24 24" fill="none" stroke="#8b5cf6" stroke-width="2" width="26"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div></div>
-        <div class="project-body"><div class="project-tags"><span class="ptag v">Gestion de projet</span><span class="ptag">Web</span></div><div class="project-title">Projet Calendrier Catholique</div><div class="project-desc">Simulation de prestation client : analyse des besoins, conception technique, développement d'une application web et offline (Windows, iOS, Android). Méthodologie Cycle en V + Agile/Scrum.</div><a class="project-link" href="Dossier_de_Mise_en_Place_du_Projet__1_.pdf" target="_blank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>Voir le dossier de projet</a></div>
-      </div>
-
-    </div>
+    <div class="filters rv" id="filters" role="group" aria-label="Filtrer les projets"></div>
+    <div class="grid" id="grid"></div>
+    <noscript><p class="empty">Activez JavaScript pour afficher la liste des projets.</p></noscript>
   </div>
 </section>
-<hr class="divider">
 
+<!-- CONTACT -->
 <section id="contact">
-  <div class="page-section">
-    <div class="sec-head fade-up"><div class="sec-title"><span>Contact</span></div><div class="sec-underline"></div><p class="sec-sub">N'hésitez pas à me contacter pour toute opportunité professionnelle ou collaboration technique</p></div>
-    <div class="contact-wrap fade-up">
-      <div class="contact-main">
-        <div class="contact-title">Informations de contact</div>
-        <div class="contact-sub">Vous pouvez me contacter directement via les coordonnées ci-dessous.</div>
-        <div class="citem"><div class="cicon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div><div><div class="clabel">Email</div><div class="cval"><a href="mailto:hugosoihier@gmail.com">hugosoihier@gmail.com</a></div></div></div>
-        <div class="citem"><div class="cicon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></div><div><div class="clabel">LinkedIn</div><div class="cval"><a href="https://www.linkedin.com/in/hugo-soihier-a395032b1" target="_blank">linkedin.com/in/hugo-soihier</a></div></div></div>
-        <div class="citem"><div class="cicon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div><div><div class="clabel">Mon CV</div><div class="cval" style="margin-top:4px"><a href="cv-hugo-soihier.pdf" download class="btn-accent" style="font-size:13px;padding:8px 16px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><line x1="9" y1="15" x2="15" y2="15"/></svg>Télécharger mon CV</a></div></div></div>
-        <div class="citem"><div class="cicon" style="background:rgba(34,197,94,.1);border-color:rgba(34,197,94,.25)"><svg viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div><div><div class="clabel">Disponibilité</div><div class="cval" style="color:var(--green)"><div class="avail"><div class="dot-green"></div>Ouvert aux opportunités BAC+3</div></div></div></div>
+  <div class="wrap">
+    <div class="contact rv">
+      <div>
+        <div class="eyebrow">Contact</div>
+        <h2>Travaillons ensemble</h2>
+        <p>Je cherche une entreprise pour une alternance en Master (Bac+5) à la rentrée 2027, autour du Mans et d'Alençon : infrastructure, systèmes, réseau ou cybersécurité. Écrivez-moi, je réponds vite.</p>
+        <div class="cta"><a class="btn primary" href="mailto:hugosoihier@gmail.com">Envoyer un e-mail</a><a class="btn cv-link" href="cv-hugo-soihier.pdf" download>Mon CV (PDF)</a></div>
       </div>
+      <ul class="clist">
+        <li><a href="mailto:hugosoihier@gmail.com"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg><span><small>E-mail</small><b>hugosoihier@gmail.com</b></span></a></li>
+        <li><a href="https://www.linkedin.com/in/hugo-soihier-a395032b1" target="_blank" rel="noopener"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-4 0v7h-4v-7a6 6 0 016-6zM2 9h4v12H2zM4 2a2 2 0 110 4 2 2 0 010-4z"/></svg><span><small>LinkedIn</small><b>hugo-soihier</b></span></a></li>
+        <li><a href="https://github.com/hugosoihier" target="_blank" rel="noopener"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.9a3.4 3.4 0 00-.9-2.6c3-.3 6.2-1.5 6.2-6.7a5.2 5.2 0 00-1.4-3.6 4.9 4.9 0 00-.1-3.6s-1.1-.3-3.7 1.4a12.8 12.8 0 00-6.7 0C6.8 2.8 5.7 3.1 5.7 3.1a4.9 4.9 0 00-.1 3.6A5.2 5.2 0 004.2 10.3c0 5.2 3.2 6.4 6.2 6.7a3.4 3.4 0 00-.9 2.6V22"/></svg><span><small>GitHub</small><b>github.com/hugosoihier</b></span></a></li>
+      </ul>
     </div>
   </div>
 </section>
+</main>
 
 <footer>
-  <div class="footer-links">
-    <a href="mailto:hugosoihier@gmail.com">Email</a>
-    <a href="https://www.linkedin.com/in/hugo-soihier-a395032b1" target="_blank">LinkedIn</a>
-    <a href="cv-hugo-soihier.pdf" download>CV PDF</a>
+  <div class="wrap foot">
+    <span>© <span id="yr">2026</span> Hugo Soihier</span>
+    <span>Le Mans · Alençon</span>
   </div>
-  <div class="footer-copy">Hugo Soihier — BTS SIO SISR 2024–2026 — Campus Saint-Charles Sainte-Croix</div>
 </footer>
 
 <script>
-const canvas=document.getElementById('particles-canvas'),ctx=canvas.getContext('2d');
-let W,H,particles=[];
-const colors=['#f97316','#fb923c','#8b5cf6','#22c55e','#06b6d4','#a78bfa'];
-function resize(){W=canvas.width=window.innerWidth;H=canvas.height=window.innerHeight}
-resize();window.addEventListener('resize',resize);
-function mkP(){return{x:Math.random()*W,y:Math.random()*H,r:Math.random()*2.5+1.5,color:colors[Math.floor(Math.random()*colors.length)],vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35,alpha:Math.random()*.35+.1,life:Math.random()*280+180,age:0}}
-for(let i=0;i<50;i++)particles.push(mkP());
-function animP(){ctx.clearRect(0,0,W,H);particles.forEach((p,i)=>{p.x+=p.vx;p.y+=p.vy;p.age++;const f=Math.min(p.age/40,1)*Math.min((p.life-p.age)/40,1);ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fillStyle=p.color+Math.floor(p.alpha*f*255).toString(16).padStart(2,'0');ctx.fill();if(p.age>=p.life||p.x<-10||p.x>W+10||p.y<-10||p.y>H+10)particles[i]=mkP()});requestAnimationFrame(animP)}
-animP();
-const obs=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')}),{threshold:.1,rootMargin:'0px 0px -40px 0px'});
-document.querySelectorAll('.fade-up').forEach(el=>obs.observe(el));
-const sects=document.querySelectorAll('section[id]'),links=document.querySelectorAll('.nav-links a');
-window.addEventListener('scroll',()=>{let cur='';sects.forEach(s=>{if(window.scrollY>=s.offsetTop-100)cur=s.id});links.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+cur))});
-function toggleMissions(btn){btn.nextElementSibling.classList.toggle('open');btn.classList.toggle('open')}
-function filterProjects(cat,btn){document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');document.querySelectorAll('.project-card').forEach(card=>{const cats=card.dataset.cat||'';card.style.display=(cat==='all'||cats.includes(cat))?'':'none'})}
-function toggleMobile(){document.getElementById('mobileNav').classList.toggle('open')}
-function closeMobile(){document.getElementById('mobileNav').classList.remove('open')}
+/* ===== DONNÉES : pour ajouter un projet, copier un objet dans PROJECTS ===== */
+const CATS = {sec:'Sécurité', net:'Réseau', sys:'Systèmes', auto:'Automatisation & dev', infra:'Infrastructure', mgmt:'Gestion de projet'};
+
+const SKILLS = [
+  {icon:'🛠️', title:'Support & services', chips:[['Windows Server'],['Windows 11'],['Active Directory'],['GPO'],['GLPI','glpi.png'],['FOG','fog.png'],['WAPT','wapt.jpg'],['BitLocker']]},
+  {icon:'🌐', title:'Réseau', chips:[['VLAN & routage'],['DNS'],['DHCP'],['pfSense','pfsense.png'],['OPNsense'],['CARP (haute dispo)'],['WireGuard'],['Cisco Packet Tracer'],['Switchs H3C / HP']]},
+  {icon:'🛡️', title:'Cybersécurité', chips:[['Wazuh SIEM'],['Wireshark','wireshark.png'],['Fortinet','fortinet.png'],['Certificats SSL'],['Proxy / reverse proxy'],['Veeam','Veeam.jpg'],['ClamAV'],['Guacamole (bastion)']]},
+  {icon:'⚙️', title:'Virtualisation & supervision', chips:[['VMware','vmware.png'],['Hyper-V'],['VirtualBox'],['Docker'],['TrueNAS'],['Zabbix'],['Centreon'],['Synology']]},
+  {icon:'💻', title:'Scripts & automatisation', chips:[['PowerShell','powershell.png'],['Bash'],['Python'],['Flask'],['Ansible'],['rsync'],['n8n'],['Git / GitHub']]},
+  {icon:'🐧', title:'Linux', chips:[['Debian','linux.png'],['Ubuntu Server'],['SSH / PuTTY','putty.png'],['systemd'],['Apache']]}
+];
+
+const D = {wazuh:'tp wazuh hugo soihier.docx (1).pdf', ctf:'Tp ctf hugo soihier (1).docx', bandit:'tp bandit hugo soihier.odt',
+  proxy:'tp_proxy_hugo_soihier.odt', pkt:'tp cisco packet tracer hugo soihier (3).docx', ans1:'tp ansible hugo soihier (1) (2).docx',
+  ans2:'ansible hugo soihier (2).docx', linux:'TP_LINUX_hugo_soihier.odt', bak1:'Doc _sauvegarde_Hugo_soihier (1).docx',
+  bak2:'Doc _sauvegarde_Hugo_soihier.docx', maint:'TP maintenace Hugo Soihier.docx', fog:'Installation FOG + Ubuntu Server (Oracle VB).pdf',
+  cal:'Dossier de Mise en Place du Projet (1).pdf'};
+
+/* cats: première = catégorie principale. status: 'En cours' | undefined. hl: mis en avant. */
+const PROJECTS = [
+  {title:'Tableau de bord de veille', when:'2026', cats:['auto','sec'], hl:1, live:true,
+   desc:"Application web installable (PWA) affichée sur une tablette du service : heure, météo, alertes de sécurité et veille sur les logiciels utilisés. La collecte est automatique et la tablette n'a pas accès au réseau interne.",
+   tags:['PWA','GitHub Pages','Veille','Automatisation'],
+   links:[{t:'Voir le site', u:'https://hugosoihier.github.io/veille/', f:'LIVE'},{t:'Code source', u:'https://github.com/hugosoihier/veille', f:'GIT'}]},
+  {title:"Projet d'infrastructure en équipe", when:'2026 — 2027', cats:['infra','net'], hl:1, status:'En cours',
+   desc:"Infrastructure virtualisée à 8 : pare-feu OPNsense en haute disponibilité (CARP), devis, plan d'adressage et planning. Je monte le serveur Dell R7515 (BIOS, iDRAC, RAID, réseau) et rédige les procédures.",
+   tags:['OPNsense','CARP','Dell iDRAC','Gantt']},
+  {title:'Lab d’infrastructure virtualisée (dossier E6)', when:'BTS 2026', cats:['infra','net'], hl:1,
+   desc:"Infrastructure complète en lab : pfSense en CARP, Active Directory, déploiement d'images FOG par PXE, WAPT, VPN WireGuard, TrueNAS, bastion Guacamole sous Docker, supervision Zabbix et GLPI.",
+   tags:['pfSense','AD','FOG','WireGuard','Zabbix','Guacamole']},
+  {title:'Mini-lab Active Directory & PowerShell', when:'2026', cats:['sys','auto'],
+   desc:"Domaine ais.lab derrière un routeur pfSense (LAN / ADM). Promotion du contrôleur de domaine en PowerShell distant, jonction de serveurs, PowerShell 7 et remoting SSH sur Debian.",
+   tags:['Active Directory','PowerShell 7','pfSense','SSH']},
+  {title:'Lab Hyper-V en cluster de basculement', when:'2026', cats:['sys','infra'], status:'En cours',
+   desc:"Série de TP : cluster de basculement Hyper-V avec stockage iSCSI, domaine dédié, reconstruit de zéro sous VMware Workstation avec des snapshots à chaque étape.",
+   tags:['Hyper-V','iSCSI','Failover Cluster','VMware']},
+  {title:'Supervision avec Centreon', when:'2026', cats:['infra','sec'],
+   desc:"Mini-projet de supervision d'un parc de machines virtuelles sous VMware : déploiement de la VM Centreon et configuration des contrôles selon le cahier des charges.",
+   tags:['Centreon','Supervision','VMware']},
+  {title:'Outil Technicien', when:'2026', cats:['auto'],
+   desc:"Application de bureau qui automatise les interventions répétitives : copie du profil utilisateur lors d'un changement de poste, profils Firefox et Thunderbird, outils réseau, mises à jour.",
+   tags:['Automatisation','Windows','Gain de temps']},
+  {title:'SafeSync — sauvegarde web', when:'2025', cats:['auto','sys'],
+   desc:"Outil de sauvegarde avec interface web : rsync piloté par une application Python Flask, avec un client et un serveur Debian en machines virtuelles.",
+   tags:['Python','Flask','rsync','Debian']},
+  {title:'Raccordement fibre d’un bâtiment annexe', when:'déc. 2026', cats:['net'],
+   desc:"Liaison fibre entre deux switchs avec modules SFP pour apporter Internet à un bâtiment annexe, avec remise à zéro des équipements. Segmentation VLAN en préparation.",
+   tags:['Fibre / SFP','Switchs HP','VLAN']},
+  {title:'Station blanche USB', when:'2026', cats:['sec'],
+   desc:"Poste Debian dédié à l'analyse de supports USB avant leur usage : antivirus ClamAV, API VirusTotal et analyse statique.",
+   tags:['Debian','ClamAV','VirusTotal']},
+  {title:'Migration des postes vers Windows 11', when:'2025 — 2026', cats:['infra'],
+   desc:"Migration des postes du service CERT de la Préfecture : préparation et captures d'images avec FOG, déploiement et configuration des environnements utilisateurs.",
+   tags:['Windows 11','FOG','WAPT']},
+  {title:'Mise en place de Wazuh (SIEM)', when:'BTS', cats:['sec'],
+   desc:"SIEM sur une infrastructure multi-VLAN : serveur, agents sur AD et DHCP, évaluation SCA, simulation d'attaque SSH par force brute et réponse active automatique.",
+   tags:['Wazuh','SIEM','Active Directory'], links:[{t:'Dossier technique', d:D.wazuh}]},
+  {title:'TP Capture The Flag', when:'BTS', cats:['sec'],
+   desc:"Challenges de cybersécurité : reconnaissance, exploitation et analyse forensique.",
+   tags:['CTF','Pentest'], links:[{t:'Dossier technique', d:D.ctf}]},
+  {title:'TP Bandit (OverTheWire)', when:'BTS', cats:['sec','sys'],
+   desc:"Challenges Linux progressifs : commandes Unix, permissions, SSH, variables d'environnement et failles simples.",
+   tags:['Linux','SSH'], links:[{t:'Dossier technique', d:D.bandit}]},
+  {title:'Proxy & reverse proxy', when:'BTS', cats:['net','sec'],
+   desc:"Configuration d'un proxy HTTP et d'un reverse proxy sous Linux pour filtrer les accès, avec règles et journalisation.",
+   tags:['Proxy','Linux','Filtrage'], links:[{t:'Dossier technique', d:D.proxy}]},
+  {title:'Cisco Packet Tracer', when:'BTS', cats:['net'],
+   desc:"Simulation de réseaux : routeurs et switchs, VLAN, adressage IP, routage statique et dynamique.",
+   tags:['Cisco','VLAN','Routage'], links:[{t:'Dossier technique', d:D.pkt}]},
+  {title:'Ansible — déploiement automatisé', when:'BTS', cats:['auto'],
+   desc:"Automatisation du déploiement Linux : playbooks YAML, rôles, inventaires et gestion des services à distance.",
+   tags:['Ansible','YAML'], links:[{t:'Dossier technique', d:D.ans1}]},
+  {title:'Ansible — gestion avancée', when:'BTS', cats:['auto'],
+   desc:"Variables, conditions, boucles, handlers et modules avancés pour déployer des configurations complexes sur plusieurs hôtes.",
+   tags:['Ansible','Handlers'], links:[{t:'Dossier technique', d:D.ans2}]},
+  {title:'Administration système Linux', when:'BTS', cats:['sys'],
+   desc:"Utilisateurs et groupes, permissions, services systemd, configuration réseau, montage de partitions et scripts Bash.",
+   tags:['Linux','Bash','systemd'], links:[{t:'Dossier technique', d:D.linux}]},
+  {title:'Sauvegarde — stratégies et outils', when:'BTS', cats:['infra'],
+   desc:"Sauvegardes complète, incrémentale et différentielle, outils de backup, planification et tests de restauration.",
+   tags:['Sauvegarde','Restauration'], links:[{t:'Partie 1', d:D.bak1}]},
+  {title:'Sauvegarde — automatisation et PRA', when:'BTS', cats:['infra'],
+   desc:"Configuration avancée des outils, automatisation, supervision et procédures de reprise après sinistre.",
+   tags:['PRA','Supervision'], links:[{t:'Partie 2', d:D.bak2}]},
+  {title:'Maintenance informatique', when:'BTS', cats:['infra'],
+   desc:"Maintenance préventive et corrective : diagnostic des pannes, remplacement de composants, mises à jour et suivi de tickets.",
+   tags:['Support','Tickets'], links:[{t:'Dossier technique', d:D.maint}]},
+  {title:'Installation de FOG', when:'BTS', cats:['infra'],
+   desc:"FOG 1.5.9 sur Ubuntu Server 20.04 (VirtualBox) : réseau, DHCP, capture et déploiement d'images Windows sur les clients.",
+   tags:['FOG','PXE','Ubuntu'], links:[{t:'Dossier technique', d:D.fog}]},
+  {title:'Calendrier catholique', when:'BTS', cats:['mgmt'],
+   desc:"Simulation de prestation client : analyse des besoins, conception, application web et hors ligne (Windows, iOS, Android), en cycle en V et Agile / Scrum.",
+   tags:['Cahier des charges','Scrum'], links:[{t:'Dossier de projet', d:D.cal}]},
+  {title:'Home lab : NAS Synology et automatisation', when:'perso', cats:['auto','infra'],
+   desc:"n8n sous Docker sur un Synology RS818RP+, accès distant sécurisé (DDNS, certificats SSL, OpenVPN) et essais de Tailscale.",
+   tags:['Synology','Docker','n8n','VPN']}
+];
+
+/* ===== RENDU ===== */
+const $ = s => document.querySelector(s);
+const el = (t, c, h) => { const e = document.createElement(t); if (c) e.className = c; if (h != null) e.innerHTML = h; return e; };
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+// Compétences
+SKILLS.forEach(s => {
+  const b = el('div', 'skill rv', `<h3><i>${s.icon}</i>${esc(s.title)}</h3>`);
+  const c = el('div', 'chips');
+  s.chips.forEach(([name, img]) => c.append(el('span', 'chip', (img ? `<img src="${encodeURI(img)}" alt="" loading="lazy" onerror="this.remove()">` : '') + esc(name))));
+  b.append(c); $('#skills').append(b);
+});
+
+// Projets
+const grid = $('#grid'), filters = $('#filters');
+function linkHTML(l) {
+  const href = l.u || encodeURIComponent(l.d).replace(/%2F/g, '/');
+  const ext = l.f || (l.d ? l.d.split('.').pop().toUpperCase() : '');
+  const dl = l.d ? ' download' : ' target="_blank" rel="noopener"';
+  return `<a class="lk" href="${href}"${dl}>${esc(l.t)}${ext ? ` <em>${esc(ext)}</em>` : ''}</a>`;
+}
+PROJECTS.forEach(p => {
+  const c = el('article', 'card rv' + (p.hl ? ' hl' : ''));
+  c.dataset.cats = p.cats.join(' ');
+  c.innerHTML =
+    `<div class="card-top"><span class="tag cat">${esc(CATS[p.cats[0]])}</span><span class="tags">` +
+    (p.status ? `<span class="tag live">${esc(p.status)}</span>` : '') +
+    (p.live ? `<span class="tag live">En ligne</span>` : '') +
+    `<span class="tag">${esc(p.when)}</span></span></div>` +
+    `<h3>${esc(p.title)}</h3><p>${esc(p.desc)}</p>` +
+    `<div class="tags">${p.tags.map(t => `<span class="tag">${esc(t)}</span>`).join('')}</div>` +
+    (p.links ? `<div class="links-row">${p.links.map(linkHTML).join('')}</div>` : '');
+  grid.append(c);
+});
+const cards = [...grid.children];
+$('#n-proj').textContent = PROJECTS.length + '+';
+
+function addFilter(key, label) {
+  const n = key === 'all' ? cards.length : cards.filter(c => c.dataset.cats.split(' ').includes(key)).length;
+  const b = el('button', 'f', `${esc(label)}<small>${n}</small>`);
+  b.type = 'button'; b.setAttribute('aria-pressed', key === 'all');
+  b.onclick = () => {
+    filters.querySelectorAll('.f').forEach(x => x.setAttribute('aria-pressed', x === b));
+    cards.forEach(c => { c.hidden = !(key === 'all' || c.dataset.cats.split(' ').includes(key)); });
+  };
+  filters.append(b);
+}
+addFilter('all', 'Tous');
+Object.entries(CATS).forEach(([k, v]) => addFilter(k, v));
+
+/* ===== UX ===== */
+// Thème (mémorisé si le stockage est disponible)
+const root = document.documentElement;
+try { const t = localStorage.getItem('theme'); if (t) root.dataset.theme = t; } catch (e) {}
+$('#theme').onclick = () => {
+  const t = root.dataset.theme === 'dark' ? 'light' : 'dark';
+  root.dataset.theme = t;
+  try { localStorage.setItem('theme', t); } catch (e) {}
+};
+// Menu mobile
+const links = $('#links'), burger = $('#burger');
+burger.onclick = () => burger.setAttribute('aria-expanded', links.classList.toggle('open'));
+links.addEventListener('click', e => { if (e.target.closest('a')) { links.classList.remove('open'); burger.setAttribute('aria-expanded', 'false'); } });
+// Apparition au scroll
+const rv = [...document.querySelectorAll('.rv')];
+if ('IntersectionObserver' in window) {
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold: .08});
+  rv.forEach(x => io.observe(x));
+} else rv.forEach(x => x.classList.add('in'));
+// Lien actif dans le menu
+const navA = [...document.querySelectorAll('.links a')];
+const so = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) navA.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id));
+}), {rootMargin: '-45% 0px -50% 0px'});
+document.querySelectorAll('main section').forEach(s => so.observe(s));
+// Le bouton CV disparaît si le fichier n'est pas encore déposé dans le dépôt
+fetch('cv-hugo-soihier.pdf', {method: 'HEAD'}).then(r => { if (!r.ok) throw 0; })
+  .catch(() => document.querySelectorAll('.cv-link').forEach(a => a.hidden = true));
+$('#yr').textContent = new Date().getFullYear();
 </script>
 </body>
 </html>
