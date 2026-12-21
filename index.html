@@ -327,6 +327,22 @@ footer{padding:2rem 0 3rem;color:var(--muted);font-size:15px}
           </details>
         </div>
       </li>
+      <li style="--c:var(--yellow)">
+        <div class="when">7 juin à 6 juil. 2022</div>
+        <div class="body">
+          <h3>Stage chez ADEN Formations</h3>
+          <div class="org">Alençon, service informatique, 4 semaines</div>
+          <p>Déploiement de postes avec un serveur FOG, en seconde.</p>
+          <details class="more"><summary>Voir mes missions</summary>
+            <ul>
+              <li>Installation d'un serveur FOG 1.5.9 sur Ubuntu Server 20.04 dans une machine virtuelle VirtualBox</li>
+              <li>Configuration du réseau (adresse IP fixe), du service DHCP et du stockage du serveur</li>
+              <li>Capture d'images de postes, puis déploiement sur d'autres machines</li>
+              <li>Rédaction d'un tutoriel pas à pas de l'installation à l'utilisation</li>
+            </ul>
+          </details>
+        </div>
+      </li>
       <li style="--c:var(--green)">
         <div class="when">2022</div>
         <div class="body">
@@ -499,8 +515,8 @@ const PROJECTS = [
   {title:'Maintenance informatique', when:'BTS', cats:['infra'],
    desc:"Maintenance préventive et corrective : diagnostic des pannes, remplacement de composants, mises à jour et suivi de tickets.",
    tags:['Support','Tickets'], links:[{t:'Dossier technique', d:D.maint}]},
-  {title:'Installation de FOG', when:'BTS', cats:['infra'],
-   desc:"FOG 1.5.9 sur Ubuntu Server 20.04 (VirtualBox) : réseau, DHCP, capture et déploiement d'images Windows sur les clients.",
+  {title:'Installation de FOG', when:'juin 2022', cats:['infra'],
+   desc:"Tutoriel rédigé pendant mon stage chez ADEN Formations : FOG 1.5.9 sur Ubuntu Server 20.04 (VirtualBox), réseau, DHCP, capture et déploiement d'images sur les clients.",
    tags:['FOG','PXE','Ubuntu'], links:[{t:'Dossier technique', d:D.fog}]},
   {title:'Calendrier catholique', when:'BTS', cats:['mgmt'],
    desc:"Simulation de prestation client : analyse des besoins, conception, application web et hors ligne (Windows, iOS, Android), en cycle en V et Agile / Scrum.",
