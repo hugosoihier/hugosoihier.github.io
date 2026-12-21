@@ -99,6 +99,9 @@ section{padding:4.5rem 0}
 .sec-p{color:var(--muted);max-width:36em;font-size:1.08rem;margin-bottom:2.6rem}
 
 /* Frise parcours */
+.sub-h{font-size:1.5rem;font-weight:700;margin:0 0 1.6rem;display:flex;align-items:center;gap:.7rem}
+.sub-h::before{content:"";width:28px;height:4px;border-radius:2px;background:var(--blue)}
+.tline+.sub-h{margin-top:3.6rem}
 .tline{list-style:none}
 .tline>li{display:grid;grid-template-columns:170px 1fr;gap:0 2rem;position:relative}
 .tline .when{font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:1.02rem;padding-top:.15rem;color:var(--ink)}
@@ -240,16 +243,9 @@ footer{padding:2rem 0 3rem;color:var(--muted);font-size:15px}
 <section id="parcours">
   <div class="wrap">
     <h2 class="sec-h">Mon parcours</h2>
-    <p class="sec-p">Des stages d'informatique de proximité à l'administration d'infrastructures, avec l'alternance comme fil conducteur. Les missions de chaque stage sont dépliables.</p>
+    <p class="sec-p">D'un côté mes expériences en entreprise, de l'autre mon parcours scolaire. Les missions de chaque stage sont dépliables.</p>
+    <h3 class="sub-h">Stages et alternance</h3>
     <ol class="tline">
-      <li class="now" style="--c:var(--blue)">
-        <div class="when">2026 à 2027<small>en cours</small></div>
-        <div class="body">
-          <h3>Titre Pro Administrateur d'Infrastructures Sécurisées</h3>
-          <div class="org">Campus Saint-Charles Sainte-Croix, Le Mans, en alternance</div>
-          <p>Niveau Bac+3. Virtualisation (Hyper-V, VMware), Active Directory, PowerShell, pare-feu en haute disponibilité, supervision et un projet d'infrastructure à huit.</p>
-        </div>
-      </li>
       <li class="now" style="--c:var(--green)">
         <div class="when">Depuis sept. 2024<small>en cours</small></div>
         <div class="body">
@@ -270,15 +266,7 @@ footer{padding:2rem 0 3rem;color:var(--muted);font-size:15px}
           </details>
         </div>
       </li>
-      <li style="--c:var(--yellow)">
-        <div class="when">2024 à 2026</div>
-        <div class="body">
-          <h3>BTS SIO, option SISR</h3>
-          <div class="org">Campus Saint-Charles Sainte-Croix, Le Mans</div>
-          <p>Solutions d'infrastructure, systèmes et réseaux : Windows Server et Linux, VLAN, DHCP, DNS, SIEM Wazuh, sauvegardes, scripts Bash, PowerShell et Ansible.</p>
-        </div>
-      </li>
-            <li style="--c:var(--orange)">
+      <li style="--c:var(--orange)">
         <div class="when">25 mars à 19 avr. 2024</div>
         <div class="body">
           <h3>Stage chez Conty Informatique</h3>
@@ -351,6 +339,25 @@ footer{padding:2rem 0 3rem;color:var(--muted);font-size:15px}
               <li>Étude de cas : remplacement du SSD d'un PC portable (250 Go vers 500 Go)</li>
             </ul>
           </details>
+        </div>
+      </li>
+    </ol>
+    <h3 class="sub-h">Parcours scolaire</h3>
+    <ol class="tline">
+      <li class="now" style="--c:var(--blue)">
+        <div class="when">2026 à 2027<small>en cours</small></div>
+        <div class="body">
+          <h3>Titre Pro Administrateur d'Infrastructures Sécurisées</h3>
+          <div class="org">Campus Saint-Charles Sainte-Croix, Le Mans, en alternance</div>
+          <p>Niveau Bac+3. Virtualisation (Hyper-V, VMware), Active Directory, PowerShell, pare-feu en haute disponibilité, supervision et un projet d'infrastructure à huit.</p>
+        </div>
+      </li>
+      <li style="--c:var(--yellow)">
+        <div class="when">2024 à 2026</div>
+        <div class="body">
+          <h3>BTS SIO, option SISR</h3>
+          <div class="org">Campus Saint-Charles Sainte-Croix, Le Mans</div>
+          <p>Solutions d'infrastructure, systèmes et réseaux : Windows Server et Linux, VLAN, DHCP, DNS, SIEM Wazuh, sauvegardes, scripts Bash, PowerShell et Ansible.</p>
         </div>
       </li>
       <li style="--c:var(--yellow)">
